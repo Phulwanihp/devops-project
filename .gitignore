@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+/infra/setup/.terraform/
+/infra/deploy/.terraform/
+infra/setup/*.tfstate
+infra/deploy/*.tfstate
+infra/setup/*.tfstate.backup
+infra/deploy/*.tfstate.backup
+infra/setup/*.tfplan
+infra/deploy/*.tfplan
+/infra/.env
+docker-compose.override.yml
