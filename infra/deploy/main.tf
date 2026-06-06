@@ -6,7 +6,6 @@ terraform {
     }
   }
 
-
   backend "s3" {
     bucket         = "demosb-app-tf-state"
     key            = "tf-state-setup"
@@ -17,21 +16,20 @@ terraform {
 }
 
 provider "aws" {
-
-  region = us-east-1
+  region = "us-east-1"
 
   default_tags {
     tags = {
-      Environment = "terraform.workspace"
-      Project     = "var.project"
-      contact     = "var.contact"
+      Environment = terraform.workspace
+      Project     = var.project
+      contact     = var.contact
       ManagedBy   = "Terraform"
     }
   }
 }
 
 locals {
-    prefix = "${var.prefix} -${terraform.workspace}"
+  prefix = "${var.prefix}-${terraform.workspace}"
 }
 
 data "aws_region" "current" {}
